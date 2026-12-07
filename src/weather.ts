@@ -147,7 +147,9 @@ function alertRow(v: ObjectData): Row {
   };
 }
 const alertOptions = {
-  event: textOption("Exact event name, such as Freeze Warning; empty means all event types."),
+  event: textOption(
+    "Exact event name from nws.main.alert_types().event, such as Freeze Warning; empty means all event types. A supported type may have no active alerts.",
+  ),
   active: {
     default: true,
     doc: "Read currently active alerts; false uses the recent /alerts archive (approximately seven days).",

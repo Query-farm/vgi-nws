@@ -106,3 +106,14 @@ make check   # everything CI runs: lint, unit tests, SQL tests, metadata lint
 0BSD, see [LICENSE](LICENSE). Written by [Query.Farm](https://query.farm).
 
 Copyright 2026 Query Farm LLC - https://query.farm
+
+### Discover alert event names
+
+```sql
+SELECT event FROM nws.main.alert_types() WHERE event ILIKE '%freeze%' ORDER BY event;
+SELECT event, headline, expires FROM nws.main.alerts(area := 'VA', event := 'Freeze Warning') ORDER BY sent DESC;
+```
+
+`alerts` and `alerts_at` accept the exact `event` returned by `alert_types()`;
+empty text includes all types. The dictionary lists supported types, including
+ones with no active alerts. `storm_reports` uses a separate event vocabulary.
